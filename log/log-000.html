@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020202">
+<title>ST3114-GR33N // LOG-000</title>
+<link rel="icon" href="../favicon/favicon_dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon/favicon_light.svg" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* LOG index // wiki layout — page-scoped; brand tokens and chrome come from ../style.css */
+  html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    gap: 0;
+    flex: 1;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  .layout > main {
+    min-width: 0;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 25px clamp(25px, 4vw, 62px) 60px;
+  }
+
+  /* Left rail — contents */
+  .left-sidebar {
+    min-width: 0;
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 40px);
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 24px 16px 24px 0;
+    border-right: 1px solid var(--line);
+  }
+  .search { position: relative; margin-bottom: 27px; }
+  .search input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 28px 9px 11px;
+    outline: none;
+    font-size: 11px;
+  }
+  .search input:focus { border-color: #4a4054; }
+  .search input::placeholder { color: var(--muted); }
+  .search kbd { position: absolute; right: 8px; top: 8px; color: #353535; font-size: 9px; }
+  .nav-heading, .right-title {
+    color: #353535;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: .16em;
+    margin: 0 0 12px;
+  }
+  .nav-group { margin: 0 0 20px; }
+  .nav-group-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #a5a1ab;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .nav-group-title .chevron { color: #353535; font-size: 12px; }
+  .nav-links { display: grid; gap: 1px; }
+  .nav-links.collapsed { display: none; }
+  .nav-link {
+    display: block;
+    padding: 6px 8px;
+    border-left: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .nav-link:hover, .nav-link:focus-visible, .nav-link.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .nav-link.sub { margin-left: 10px; font-size: 10px; }
+  .sidebar-foot {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 27px;
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: .04em;
+    color: #353535;
+  }
+
+  /* Mobile contents toggle */
+  .mobile-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .13em;
+    padding: 6px 9px;
+    cursor: pointer;
+  }
+  .mobile-toggle:hover, .mobile-toggle:focus-visible {
+    color: var(--accent);
+    border-color: #4a4054;
+    outline: none;
+  }
+
+  /* Content head */
+  .breadcrumb {
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 27px;
+  }
+  .breadcrumb span { color: #353535; margin: 0 7px; }
+  .breadcrumb b { font-weight: 400; color: var(--accent); }
+  .log-intro { padding: 0 0 27px; border-bottom: 1px solid var(--line); }
+  .log-intro h1 {
+    font: 400 clamp(28px, 4vw, 44px)/1.1 var(--mono);
+    letter-spacing: -.055em;
+    margin: 0 0 14px;
+  }
+  .log-intro h1 .slash { color: var(--accent); }
+  .lede {
+    color: #a19ba7;
+    font: 13px/1.8 var(--sans);
+    max-width: 650px;
+    margin: 0;
+  }
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 19px;
+    color: var(--muted);
+    font-size: 9px;
+  }
+  .metadata .id { color: var(--accent); }
+  .metadata .status-proto { color: var(--accent); }
+
+  /* Collections */
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 30px 0 13px;
+  }
+  .section-heading h2 {
+    color: var(--accent);
+    font: 400 13px/1.3 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .section-heading span { color: #353535; font-size: 9px; letter-spacing: .1em; }
+  .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .category {
+    min-height: 178px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 16px 15px 13px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .18s ease, background .18s ease;
+    cursor: pointer;
+  }
+  .category:hover { border-color: #4a4054; background: #0a080d; }
+  .category:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .category-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .category-icon {
+    color: var(--accent);
+    border: 1px solid #4a4054;
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+  }
+  .category-code { color: var(--muted); font-size: 9px; letter-spacing: .08em; }
+  .category h3 {
+    color: #f0edf3;
+    font: 400 17px/1.3 var(--sans);
+    letter-spacing: -.03em;
+    margin: 0 0 6px;
+  }
+  .category p { color: var(--muted); font: 11px/1.7 var(--sans); margin: 0; }
+  .category-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .category-bottom .go { color: var(--accent); font-size: 14px; }
+  .no-results { display: none; border: 1px dashed var(--line); padding: 20px; color: var(--muted); font-size: 11px; }
+  .content-note {
+    margin-top: 28px;
+    border-left: 1px solid #4a4054;
+    padding: 2px 0 2px 14px;
+    color: #a19ba7;
+    font: 11px/1.8 var(--sans);
+    max-width: 720px;
+  }
+  .content-note strong { font-weight: 500; color: var(--text); }
+
+  /* Right rail — log records */
+  .right-sidebar { min-width: 0; padding: 24px 0 24px 14px; border-left: 1px solid var(--line); }
+  .record-group { margin-bottom: 22px; }
+  .record-type {
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: #a5a1ab;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  .record-link {
+    display: block;
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+  a.record-link:hover, a.record-link:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .record-link.current { color: var(--accent); border-left-color: var(--accent); }
+  .record-link small {
+    display: block;
+    margin-top: 3px;
+    color: var(--gray-planned);
+    font-size: 8px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .record-link small.live { color: var(--green-progress); }
+  .right-note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 28px; font-size: 9px; line-height: 1.8; color: #45414a; }
+
+  /* Media */
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 200px minmax(0, 1fr); }
+    .right-sidebar { display: none; }
+  }
+  @media (max-width: 760px) {
+    .mobile-toggle { display: block; }
+    .layout { display: block; }
+    .left-sidebar {
+      display: none;
+      position: fixed;
+      z-index: 9;
+      top: 0;
+      left: 0;
+      width: 270px;
+      height: 100vh;
+      padding: 23px 16px 25px 22px;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      box-shadow: 15px 0 35px rgba(0, 0, 0, .6);
+    }
+    .left-sidebar.open { display: block; }
+    .layout > main { padding: 20px 0 40px; }
+    .category-grid { grid-template-columns: 1fr; }
+    .category { min-height: 140px; }
+    .section-heading { margin-top: 25px; }
+    .metadata { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img class="brand-icon" src="../assets/ST33114-GR33N_Icon.svg" alt="" aria-hidden="true">
+      <div class="brand">ST3114-GR33N <span>//</span></div>
+    </div>
+    <nav class="topmeta" aria-label="Main links">
+      <a href="../index.html">INDEX</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open contents">CONTENTS ☰</button>
+    </nav>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="left-sidebar" id="leftSidebar">
+      <div class="search"><input id="search" type="search" placeholder="Search documentation…" aria-label="Search documentation"><kbd>/</kbd></div>
+      <p class="nav-heading">Contents</p>
+      <div class="nav-group">
+        <div class="nav-group-title">Overview <span class="chevron">⌄</span></div>
+        <div class="nav-links">
+          <a class="nav-link active" href="#overview">Introduction</a>
+          <a class="nav-link" href="#collections">Collections</a>
+          <a class="nav-link" href="#conventions">Entry conventions</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">REF — References <span class="chevron">⌄</span></div>
+        <div class="nav-links">
+          <a class="nav-link" href="#ref">Reference records</a>
+          <a class="nav-link sub" href="#ref">Sources &amp; reading</a>
+          <a class="nav-link sub" href="#ref">Documentation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">CFG — Configurations <span class="chevron">⌄</span></div>
+        <div class="nav-links">
+          <a class="nav-link" href="#cfg">Configuration records</a>
+          <a class="nav-link sub" href="#cfg">Systems &amp; environments</a>
+          <a class="nav-link sub" href="#cfg">Workflows</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">DSP — Dispatches <span class="chevron">⌄</span></div>
+        <div class="nav-links">
+          <a class="nav-link" href="#dsp">Dispatch records</a>
+          <a class="nav-link sub" href="#dsp">Experiments</a>
+          <a class="nav-link sub" href="#dsp">Retrospectives</a>
+        </div>
+      </div>
+      <div class="sidebar-foot">ST3114-GR33N<br>DOCUMENTATION / 0.1.0<br>STATUS: PROTOTYPE</div>
+    </aside>
+
+    <main>
+      <div class="breadcrumb">ST3114-GR33N <span>/</span> <b>//LOG</b> <span>/</span> INDEX</div>
+      <section class="log-intro" id="overview">
+        <div class="eyebrow">LOG / 00 — Documentation index</div>
+        <h1><span class="slash">//</span>LOG</h1>
+        <p class="lede">A public record of technical thinking. References, configurations, and dispatches documenting the systems, experiments, and decisions behind ST3114-GR33N.</p>
+        <div class="metadata"><span class="id">LOG—000</span><span>KNOWLEDGE BASE</span><span>INDEX PAGE</span><span class="status-proto">PROTOTYPE</span></div>
+      </section>
+
+      <section id="collections">
+        <div class="section-heading"><h2>Documentation collections</h2><span>03 COLLECTIONS</span></div>
+        <div class="category-grid" id="categoryGrid">
+          <a class="category" href="#ref" data-search="ref references source reading list research papers books manuals">
+            <div class="category-top"><span class="category-icon">R/</span><span class="category-code">LOG—REF</span></div>
+            <h3>References</h3>
+            <p>Sources, research, manuals, and external documentation used to inform the work.</p>
+            <div class="category-bottom"><span>Source material</span></div>
+          </a>
+          <a class="category" href="#cfg" data-search="cfg configurations systems linux nixos environment setup workflow tools">
+            <div class="category-top"><span class="category-icon">C/</span><span class="category-code">LOG—CFG</span></div>
+            <h3>Configurations</h3>
+            <p>System setups, reproducible environments, toolchains, and operational procedures.</p>
+            <div class="category-bottom"><span>How it works</span></div>
+          </a>
+          <a class="category" href="#dsp" data-search="dsp dispatches experiments logs updates decisions field notes retrospective">
+            <div class="category-top"><span class="category-icon">D/</span><span class="category-code">LOG—DSP</span></div>
+            <h3>Dispatches</h3>
+            <p>Field notes, experiments, decisions, failures, and lessons learned during development.</p>
+            <div class="category-bottom"><span>Work in progress</span></div>
+          </a>
+        </div>
+        <div class="no-results" id="noResults">No matching collection. Try another search term.</div>
+      </section>
+
+      <div class="content-note" id="conventions"><strong>Archive convention:</strong> each record has a stable ID, a collection, and a status. Entries should be useful on their own while linking back to the projects, tools, and sources they support.</div>
+
+      <section id="ref">
+        <div class="section-heading"><h2>REF // References</h2><span>REFERENCE RECORDS</span></div>
+        <p class="lede">A place for the material behind the work: source links, books, technical documentation, standards, and research worth keeping close.</p>
+      </section>
+      <section id="cfg">
+        <div class="section-heading"><h2>CFG // Configurations</h2><span>CONFIGURATION RECORDS</span></div>
+        <p class="lede">Practical, repeatable notes about environments, tools, commands, and systems. The goal is to make a setup understandable and reproducible later.</p>
+      </section>
+      <section id="dsp">
+        <div class="section-heading"><h2>DSP // Dispatches</h2><span>DISPATCH RECORDS</span></div>
+        <p class="lede">A chronological record of what changed, what was tested, what failed, and what was learned—without polishing away the useful details.</p>
+      </section>
+    </main>
+
+    <aside class="right-sidebar">
+      <p class="right-title">LOG records</p>
+      <div class="record-group">
+        <p class="record-type">REF // References</p>
+        <a class="record-link current" href="./ref-001.html">Git: Remotes &amp; Branches<small class="live">Published · REF-001</small></a>
+      </div>
+      <div class="record-group">
+        <p class="record-type">CFG // Configurations</p>
+        <a class="record-link" href="#cfg">Linux: Shell Environment<small>Planned · CFG-001</small></a>
+      </div>
+      <div class="record-group">
+        <p class="record-type">DSP // Dispatches</p>
+        <a class="record-link" href="#dsp">AI: Beyond the Hype<small>Planned · DSP-001</small></a>
+      </div>
+      <div class="right-note">RECENT RECORDS<br>SELECT A RECORD TO JUMP TO ITS COLLECTION.</div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span><span class="accent">ST3114-GR33N</span> // WEB</span>
+    <span>PROJECT ID: <a href="https://github.com/st311a-gr33n/WEB-000_Index">WEB-000</a></span>
+    <a href="https://github.com/st311a-gr33n" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    <span>INDEX STATUS: <span class="progress-accent">IN PROGRESS</span></span>
+    <span></span>
+  </footer>
+</div>
+<script>
+const sidebar=document.getElementById('leftSidebar');
+document.getElementById('mobileToggle').addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.nav-group-title').forEach(title=>title.addEventListener('click',()=>title.nextElementSibling.classList.toggle('collapsed')));
+document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');sidebar.classList.remove('open');
+}));
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.category')], noResults=document.getElementById('noResults');
+search.addEventListener('input',()=>{
+ const q=search.value.toLowerCase().trim();let count=0;
+ cards.forEach(card=>{const match=!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.style.display=match?'flex':'none';if(match)count++});
+ noResults.style.display=count?'none':'block';
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==='Escape'){search.value='';search.dispatchEvent(new Event('input'));search.blur()}});
+</script>
+</body>
+</html>
