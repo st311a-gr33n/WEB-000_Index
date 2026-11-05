@@ -166,6 +166,13 @@
     font-size: clamp(0.92rem, 1.5vw, 1.02rem);
     letter-spacing: .14em;
   }
+  .territory-name a{
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .territory-name a:hover {
+    color: var(--accent);
+  }
   .territory-name-accent {
     color: var(--accent);
   }
