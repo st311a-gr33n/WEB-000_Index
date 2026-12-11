@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020202">
+<title>ST3114-GR33N // REF-003</title>
+<link rel="icon" href="../favicon/favicon_dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon/favicon_light.svg" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Blog layout — page-scoped; brand tokens come from ../style.css */
+  .log-article {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    flex: 1;
+    padding: 28px 0 48px;
+  }
+  .log-toc {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+  }
+  .log-toc-label {
+    color: #353535;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: .16em;
+    margin-bottom: 12px;
+  }
+  .log-toc nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .log-toc a {
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .log-toc a:hover, .log-toc a:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .log-toc a.toc-group {
+    margin-top: 10px;
+    color: #a5a1ab;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 9px;
+  }
+  .log-toc a.toc-sub {
+    padding-left: 18px;
+    font-size: 10px;
+  }
+  .log-related {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+  }
+  .log-related nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .related-group {
+    margin-top: 10px;
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: #a5a1ab;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .related-group:first-child {
+    margin-top: 0;
+  }
+  .related-item {
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  a.related-item:hover, a.related-item:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .related-item.current {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .related-item.tbd {
+    color: #45414a;
+  }
+  .related-item .tag {
+    display: block;
+    margin-top: 2px;
+    color: #353535;
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+  .log-content {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .log-content > .eyebrow {
+    margin-bottom: 12px;
+  }
+  .log-content h1 {
+    font: 400 clamp(26px, 4vw, 38px)/1.1 var(--sans);
+    letter-spacing: -.055em;
+    margin: 0 0 14px;
+  }
+  .log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-bottom: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+  }
+  .log-meta span:first-child {
+    color: var(--accent);
+  }
+  .log-meta .status-published {
+    color: var(--green-progress);
+  }
+  .log-content h2 {
+    margin: 34px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    font: 400 13px/1.3 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .log-content h3 {
+    margin: 26px 0 8px;
+    color: #f0edf3;
+    font: 400 17px/1.3 var(--sans);
+    letter-spacing: -.03em;
+  }
+  .log-content p {
+    color: #a19ba7;
+    font: 13px/1.8 var(--sans);
+    margin: 0 0 14px;
+    max-width: 68ch;
+  }
+  .log-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: #4a4054;
+    text-underline-offset: 2px;
+  }
+  .log-content a:hover, .log-content a:focus-visible {
+    text-decoration-color: var(--accent);
+    outline: none;
+  }
+  .log-content strong {
+    color: #f0edf3;
+    font-weight: 500;
+  }
+  .log-content ul, .log-content ol {
+    color: #a19ba7;
+    font: 13px/1.8 var(--sans);
+    margin: 0 0 14px;
+    padding-left: 20px;
+    max-width: 68ch;
+  }
+  .log-content li {
+    margin: 0 0 6px;
+  }
+  .log-content blockquote {
+    border-left: 1px solid #4a4054;
+    padding: 2px 0 2px 14px;
+    margin: 0 0 18px;
+    color: #a19ba7;
+    font: 12px/1.8 var(--sans);
+    max-width: 68ch;
+  }
+  .log-content blockquote p {
+    margin: 0 0 6px;
+  }
+  .log-content blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .code-label {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin: 14px 0 0;
+  }
+  .log-content pre {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    margin: 8px 0 18px;
+  }
+  .log-content code {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .log-content pre code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    background: none;
+    padding: 0;
+  }
+  .copy-btn {
+    flex: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: 9px/1 var(--mono);
+    letter-spacing: .13em;
+    padding: 5px 8px;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .copy-btn:hover, .copy-btn:focus-visible {
+    color: var(--accent);
+    border-color: #4a4054;
+    outline: none;
+  }
+  .copy-btn.copied {
+    color: var(--green-progress);
+    border-color: var(--green-progress);
+  }
+  .log-content p code, .log-content h3 code,
+  .log-content li code, .log-content blockquote code {
+    color: var(--accent);
+    font-size: .92em;
+  }
+  @media (max-width: 900px) {
+    .log-article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 20px;
+    }
+    .log-toc, .log-related {
+      position: static;
+    }
+    .log-toc {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+    .log-related {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img class="brand-icon" src="../assets/ST33114-GR33N_Icon.svg" alt="" aria-hidden="true">
+      <div class="brand">ST3114-GR33N <span>//</span></div>
+    </div>
+    <nav class="topmeta" aria-label="Main links">
+      <a href="../index.html">INDEX</a>
+      <a href="./log-000.html">LOG</a>
+    </nav>
+  </header>
+
+  <main class="log-article">
+    <aside class="log-toc" aria-label="Content navigation">
+      <div class="log-toc-label">Contents</div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a class="toc-group" href="#check-environment">1. Check environment</a>
+        <a class="toc-group" href="#install-nvm">2. Install NVM</a>
+        <a class="toc-sub" href="#nvm-not-found">If NVM is not found</a>
+        <a class="toc-group" href="#install-node">3. Install Node.js LTS</a>
+        <a class="toc-sub" href="#avoid-sudo">Avoid sudo with npm</a>
+        <a class="toc-group" href="#install-codex">4. Install Codex CLI</a>
+        <a class="toc-sub" href="#option-standalone">Option A: standalone</a>
+        <a class="toc-sub" href="#option-npm">Option B: npm</a>
+        <a class="toc-group" href="#sign-in">5. Sign in with ChatGPT</a>
+        <a class="toc-group" href="#start-codex">6. Start Codex in a project</a>
+        <a class="toc-group" href="#troubleshooting">7. Troubleshooting</a>
+        <a class="toc-sub" href="#ts-nvm">nvm: command not found</a>
+        <a class="toc-sub" href="#ts-npm-path">npm points to /usr/bin</a>
+        <a class="toc-sub" href="#ts-eacces">npm reports EACCES</a>
+        <a class="toc-sub" href="#ts-codex">Codex not found</a>
+        <a class="toc-group" href="#checklist">8. Verification checklist</a>
+        <a class="toc-group" href="#references">References</a>
+      </nav>
+    </aside>
+
+    <article class="log-content">
+      <div class="eyebrow">LOG // REF-003</div>
+      <h1>NVM &amp; OpenAI Codex CLI Setup</h1>
+      <div class="log-meta">
+        <span>REF-003</span>
+        <span>LOG // REF / REFERENCES</span>
+        <span>REFERENCE RECORD</span>
+        <span class="status-published">PUBLISHED</span>
+      </div>
+
+      <section id="overview" aria-label="Overview">
+        <p>A practical setup guide for Zorin OS / Ubuntu-based Linux using <strong>Zsh</strong>.</p>
+        <p>This guide keeps Node.js/npm user-managed with NVM, avoids routine <code>sudo npm</code> commands, and installs Codex CLI. It also explains that <strong>Codex no longer requires Node.js when installed with OpenAI's standalone installer</strong>.</p>
+        <blockquote>
+          <p><strong>Recommended approach:</strong> Install NVM if you use Node.js tools in your development workflow. Install Codex with the standalone installer. Use the npm installation method only if you specifically prefer managing Codex through npm.</p>
+        </blockquote>
+      </section>
+
+      <section id="check-environment" aria-label="Check your current environment">
+        <h2>1. Check your current environment</h2>
+        <p>Open a Zsh terminal and run:</p>
+        <pre><code>echo "$SHELL"
+zsh --version
+command -v node
+command -v npm
+node --version
+npm --version</code></pre>
+        <p>If <code>node</code> and <code>npm</code> currently resolve to <code>/usr/bin</code> or another system directory, that is okay. Do not remove the system installation just to use NVM.</p>
+      </section>
+
+      <section id="install-nvm" aria-label="Install NVM">
+        <h2>2. Install NVM</h2>
+        <p>NVM is installed per user. It supports Zsh and normally adds its initialization snippet to <code>~/.zshrc</code>.</p>
+        <p>Install the current NVM release using the official installer:</p>
+        <pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash</code></pre>
+        <p>The installer uses Bash to run the installation script; this does <strong>not</strong> replace Zsh or change your login shell. It should detect Zsh and configure <code>~/.zshrc</code>.</p>
+        <p>Reload Zsh:</p>
+        <pre><code>source ~/.zshrc</code></pre>
+        <p>Verify that NVM is available:</p>
+        <pre><code>command -v nvm
+nvm --version</code></pre>
+        <p><code>command -v nvm</code> should print <code>nvm</code>. Do not use <code>which nvm</code>: NVM is a shell function, not a standalone executable.</p>
+
+        <h3 id="nvm-not-found">If NVM is not found</h3>
+        <p>Check whether <code>~/.zshrc</code> contains the NVM initialization lines:</p>
+        <pre><code>export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] &amp;&amp; printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] &amp;&amp; \. "$NVM_DIR/nvm.sh"</code></pre>
+        <p>If they are missing, add them once to <code>~/.zshrc</code>, then reload it:</p>
+        <pre><code>source ~/.zshrc</code></pre>
+        <p>If the installer edited a different profile file, set <code>PROFILE="$HOME/.zshrc"</code> and rerun the official installer.</p>
+      </section>
+
+      <section id="install-node" aria-label="Install Node.js LTS through NVM">
+        <h2>3. Install Node.js LTS through NVM</h2>
+        <p>Install the latest available Long-Term Support release:</p>
+        <pre><code>nvm install --lts</code></pre>
+        <p>Set the LTS version as the default for new terminal sessions:</p>
+        <pre><code>nvm alias default 'lts/*'</code></pre>
+        <p>Verify the active Node.js and npm:</p>
+        <pre><code>node --version
+npm --version
+which node
+which npm</code></pre>
+        <p>The paths returned by <code>which</code> should be inside your home directory, typically:</p>
+        <div class="code-label">Expected path</div>
+        <pre><code>~/.nvm/versions/node/...</code></pre>
+        <p>NVM manages its own Node.js and npm installation. The existing system Node.js/npm can remain installed; NVM takes precedence in shells where it is loaded.</p>
+
+        <h3 id="avoid-sudo">Important: avoid <code>sudo</code> with NVM-managed npm</h3>
+        <p>When NVM is active, install global npm packages as your regular user:</p>
+        <pre><code>npm install -g package-name</code></pre>
+        <p>Do not use <code>sudo npm install -g ...</code> for packages managed by NVM. Also check that <code>~/.npmrc</code> does not define a custom <code>prefix</code>, since that can conflict with NVM:</p>
+        <pre><code>cat ~/.npmrc 2>/dev/null</code></pre>
+        <p>If you see a <code>prefix=...</code> setting that you added previously, remove that setting before continuing. Do not delete unrelated <code>.npmrc</code> configuration.</p>
+      </section>
+
+      <section id="install-codex" aria-label="Install OpenAI Codex CLI">
+        <h2>4. Install OpenAI Codex CLI</h2>
+        <p>There are two supported installation approaches. Choose <strong>one</strong>.</p>
+
+        <h3 id="option-standalone">Option A — Recommended: OpenAI standalone installer</h3>
+        <p>The standalone installer does not require Node.js or npm:</p>
+        <pre><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
+        <p>This is the simplest option and avoids npm global-package permissions entirely.</p>
+        <p>After installation, open a new terminal if necessary, then verify:</p>
+        <pre><code>codex --version
+command -v codex</code></pre>
+        <p>If <code>codex</code> is not found, follow the installer's PATH guidance or restart the terminal. The installer may place the executable in a user-level bin directory; make sure that directory is on your Zsh <code>PATH</code>.</p>
+
+        <h3 id="option-npm">Option B — Install Codex using NVM-managed npm</h3>
+        <p>Use this if you prefer to manage Codex as a global npm package:</p>
+        <pre><code>npm install -g @openai/codex</code></pre>
+        <p>Do not add <code>sudo</code>.</p>
+        <p>Verify:</p>
+        <pre><code>codex --version
+command -v codex</code></pre>
+        <p>The npm global executable directory for the active NVM Node version should be on the PATH automatically when NVM is loaded.</p>
+      </section>
+
+      <section id="sign-in" aria-label="Sign in with ChatGPT">
+        <h2>5. Sign in with ChatGPT</h2>
+        <p>Start Codex:</p>
+        <pre><code>codex</code></pre>
+        <p>On first launch, choose <strong>Sign in with ChatGPT</strong> and complete the browser authentication flow.</p>
+        <p>You can also check the current authentication status with:</p>
+        <pre><code>codex login status</code></pre>
+        <p>Codex can also be configured for API-key authentication, but API usage is billed separately from a ChatGPT subscription. Signing in with ChatGPT uses the Codex access and limits available under the account's plan.</p>
+      </section>
+
+      <section id="start-codex" aria-label="Start Codex in a project">
+        <h2>6. Start Codex in a project</h2>
+        <p>Move into a project directory before launching Codex:</p>
+        <pre><code>cd ~/Projects/my-project
+codex</code></pre>
+        <p>Useful first steps inside Codex include:</p>
+        <ul>
+          <li>Ask it to explain the project structure before making changes.</li>
+          <li>Ask it to inspect the repository and identify its build and test commands.</li>
+          <li>Use <code>/init</code> to create an <code>AGENTS.md</code> file with project-specific instructions.</li>
+          <li>Review proposed changes and test results before accepting them.</li>
+        </ul>
+        <p>For important work, make a Git commit or other backup before asking an agent to modify files.</p>
+      </section>
+
+      <section id="troubleshooting" aria-label="Troubleshooting">
+        <h2>7. Troubleshooting</h2>
+
+        <h3 id="ts-nvm"><code>nvm: command not found</code></h3>
+        <ol>
+          <li>Confirm that <code>~/.nvm/nvm.sh</code> exists.</li>
+          <li>Confirm the NVM initialization snippet is in <code>~/.zshrc</code>.</li>
+          <li>Run <code>source ~/.zshrc</code>, or close and reopen the terminal.</li>
+          <li>Verify with <code>command -v nvm</code>.</li>
+        </ol>
+
+        <h3 id="ts-npm-path"><code>npm</code> still points to <code>/usr/bin/npm</code></h3>
+        <p>NVM may not be loaded, or no NVM-managed Node version may be active:</p>
+        <pre><code>source ~/.zshrc
+nvm use --lts
+which node
+which npm</code></pre>
+
+        <h3 id="ts-eacces">npm reports <code>EACCES</code></h3>
+        <p>First check which npm is running:</p>
+        <pre><code>which npm
+npm config get prefix</code></pre>
+        <p>If NVM is installed and active, the npm executable and prefix should normally be under <code>~/.nvm</code>. Do not solve an NVM permission problem by adding <code>sudo</code>; investigate why the system npm is being selected or why the NVM directory has incorrect ownership.</p>
+
+        <h3 id="ts-codex">Codex command is not found</h3>
+        <p>Check:</p>
+        <pre><code>command -v codex
+echo "$PATH"</code></pre>
+        <p>If using the standalone installer, follow its PATH instructions and restart the terminal. If using npm, make sure NVM is active and reinstall the package without <code>sudo</code> if needed.</p>
+      </section>
+
+      <section id="checklist" aria-label="Quick verification checklist">
+        <h2>8. Quick verification checklist</h2>
+        <p>Run these commands in a fresh Zsh terminal:</p>
+        <pre><code>echo "$SHELL"
+command -v nvm
+nvm --version
+node --version
+npm --version
+which node
+which npm
+codex --version
+command -v codex
+codex login status</code></pre>
+        <p>Expected results:</p>
+        <ul>
+          <li>The shell is Zsh.</li>
+          <li><code>nvm</code> is available.</li>
+          <li>Node.js and npm resolve to the NVM directory if you chose to manage Node with NVM.</li>
+          <li>Codex is available on the PATH.</li>
+          <li>Codex reports the expected sign-in status.</li>
+        </ul>
+      </section>
+
+      <section id="references" aria-label="Official references">
+        <h2>Official references</h2>
+        <ul>
+          <li><a href="https://github.com/nvm-sh/nvm#installing-and-updating" target="_blank" rel="noopener noreferrer">NVM project and installation instructions</a></li>
+          <li><a href="https://learn.chatgpt.com/docs/cli" target="_blank" rel="noopener noreferrer">Codex CLI documentation</a></li>
+          <li><a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">OpenAI Codex source repository and installation options</a></li>
+        </ul>
+        <blockquote>
+          <p><strong>Maintenance note:</strong> Installation commands and supported versions can change. Check the official NVM and Codex documentation before repeating this setup on another machine.</p>
+        </blockquote>
+      </section>
+    </article>
+
+    <aside class="log-related" aria-label="Related log records">
+      <div class="log-toc-label">Log Records</div>
+      <nav>
+        <div class="related-group">REF // References</div>
+        <a class="related-item" href="./ref-001.html">Git: Remotes &amp; Branches</a>
+        <a class="related-item" href="./ref-002.html">Virt-Manager: Install &amp; Network</a>
+        <a class="related-item current" href="./ref-003.html" aria-current="page">NVM &amp; Codex CLI Setup</a>
+        <div class="related-group">CFG // Configurations</div>
+        <a class="related-item" href="./cfg-001.html">Neovim: Portable Setup</a>
+        <span class="related-item tbd">Linux: Shell Environment<span class="tag">PLANNED</span></span>
+        <div class="related-group">DSP // Dispatches</div>
+        <span class="related-item tbd">AI: Beyond the Hype<span class="tag">PLANNED</span></span>
+      </nav>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span><span class="accent">ST3114-GR33N</span> // WEB</span>
+    <span>PROJECT ID: <a href="https://github.com/st311a-gr33n/WEB-000_Index">WEB-000</a></span>
+    <a href="https://github.com/st311a-gr33n" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    <span>INDEX STATUS: <span class="progress-accent">IN PROGRESS</span></span>
+    <span></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".log-content pre").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "COPY";
+    btn.setAttribute("aria-label", "Copy code snippet");
+    btn.addEventListener("click", function () {
+      var code = pre.querySelector("code");
+      var text = code ? code.textContent : pre.textContent;
+      var ok = function () {
+        btn.textContent = "COPIED";
+        btn.classList.add("copied");
+        window.setTimeout(function () {
+          btn.textContent = "COPY";
+          btn.classList.remove("copied");
+        }, reduceMotion ? 4000 : 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallbackCopy(text, ok); });
+      } else {
+        fallbackCopy(text, ok);
+      }
+    });
+    pre.appendChild(btn);
+  });
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

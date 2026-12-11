@@ -193,6 +193,20 @@ const records = {
     image: null,
     action: { label: "VIRT-MANAGER INSTALL & NETWORK", href: "./log/ref-002.html" }
   },
+  "REF-003": {
+    title: "NVM & Codex CLI Setup",
+    category: "LOG // REF / REFERENCES",
+    type: "REFERENCE RECORD",
+    status: "PUBLISHED",
+    description: "A practical setup guide for Zorin OS / Ubuntu with Zsh: keeping Node.js user-managed with NVM and installing the OpenAI Codex CLI, standalone or through npm.",
+    extended: [
+      "A reference for a user-managed Node.js toolchain on Zsh. It covers checking the existing environment, installing NVM per user, installing an LTS Node.js release through it, and keeping global npm packages free of sudo and prefix conflicts.",
+      "It then covers the two supported Codex CLI installs — the OpenAI standalone installer, which no longer needs Node.js, or an npm global package under NVM — plus ChatGPT sign-in, launching Codex inside a project, troubleshooting, and a verification checklist."
+    ],
+    skull: "./assets/skulls/skull_prototype.svg",
+    image: null,
+    action: { label: "NVM & CODEX CLI SETUP", href: "./log/ref-003.html" }
+  },
   "CFG-001": {
     title: "Portable Neovim, LazyVim, Codex & OpenCode Setup",
     category: "LOG // CFG / CONFIGURATIONS",
