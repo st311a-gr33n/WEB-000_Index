@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020202">
+<title>ST3114-GR33N // CFG-001</title>
+<link rel="icon" href="../favicon/favicon_dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon/favicon_light.svg" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Blog layout — page-scoped; brand tokens come from ../style.css */
+  .log-article {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    flex: 1;
+    padding: 28px 0 48px;
+  }
+  .log-toc {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+  }
+  .log-toc-label {
+    color: #353535;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: .16em;
+    margin-bottom: 12px;
+  }
+  .log-toc nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .log-toc a {
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .log-toc a:hover, .log-toc a:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .log-toc a.toc-group {
+    margin-top: 10px;
+    color: #a5a1ab;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 9px;
+  }
+  .log-toc a.toc-sub {
+    padding-left: 18px;
+    font-size: 10px;
+  }
+  .log-related {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+  }
+  .log-related nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .related-group {
+    margin-top: 10px;
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: #a5a1ab;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .related-group:first-child {
+    margin-top: 0;
+  }
+  .related-item {
+    border-left: 1px solid var(--line);
+    padding: 5px 0 5px 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  a.related-item:hover, a.related-item:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    outline: none;
+  }
+  .related-item.current {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .related-item.tbd {
+    color: #45414a;
+  }
+  .related-item .tag {
+    display: block;
+    margin-top: 2px;
+    color: #353535;
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+  .log-content {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .log-content > .eyebrow {
+    margin-bottom: 12px;
+  }
+  .log-content h1 {
+    font: 400 clamp(26px, 4vw, 38px)/1.1 var(--sans);
+    letter-spacing: -.055em;
+    margin: 0 0 14px;
+  }
+  .log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-bottom: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+  }
+  .log-meta span:first-child {
+    color: var(--accent);
+  }
+  .log-meta .status-published {
+    color: var(--green-progress);
+  }
+  .log-content h2 {
+    margin: 34px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    font: 400 13px/1.3 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .log-content h3 {
+    margin: 26px 0 8px;
+    color: #f0edf3;
+    font: 400 17px/1.3 var(--sans);
+    letter-spacing: -.03em;
+  }
+  .log-content p {
+    color: #a19ba7;
+    font: 13px/1.8 var(--sans);
+    margin: 0 0 14px;
+    max-width: 68ch;
+  }
+  .log-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: #4a4054;
+    text-underline-offset: 2px;
+  }
+  .log-content a:hover, .log-content a:focus-visible {
+    text-decoration-color: var(--accent);
+    outline: none;
+  }
+  .log-content strong {
+    color: #f0edf3;
+    font-weight: 500;
+  }
+  .log-content ul, .log-content ol {
+    color: #a19ba7;
+    font: 13px/1.8 var(--sans);
+    margin: 0 0 14px;
+    padding-left: 20px;
+    max-width: 68ch;
+  }
+  .log-content li {
+    margin: 0 0 6px;
+  }
+  .log-content blockquote {
+    border-left: 1px solid #4a4054;
+    padding: 2px 0 2px 14px;
+    margin: 0 0 18px;
+    color: #a19ba7;
+    font: 12px/1.8 var(--sans);
+    max-width: 68ch;
+  }
+  .log-content blockquote p {
+    margin: 0 0 6px;
+  }
+  .log-content blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .log-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 18px;
+    font: 12px/1.7 var(--sans);
+  }
+  .log-content th {
+    text-align: left;
+    color: var(--accent);
+    font: 400 9px/1.5 var(--mono);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .log-content td {
+    color: #a19ba7;
+    vertical-align: top;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .log-content tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .code-label {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin: 14px 0 0;
+  }
+  .log-content pre {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    margin: 8px 0 18px;
+  }
+  .log-content code {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .log-content pre code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    background: none;
+    padding: 0;
+  }
+  .copy-btn {
+    flex: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: 9px/1 var(--mono);
+    letter-spacing: .13em;
+    padding: 5px 8px;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .copy-btn:hover, .copy-btn:focus-visible {
+    color: var(--accent);
+    border-color: #4a4054;
+    outline: none;
+  }
+  .copy-btn.copied {
+    color: var(--green-progress);
+    border-color: var(--green-progress);
+  }
+  .log-content p code, .log-content h3 code,
+  .log-content li code, .log-content td code,
+  .log-content blockquote code {
+    color: var(--accent);
+    font-size: .92em;
+  }
+  @media (max-width: 900px) {
+    .log-article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 20px;
+    }
+    .log-toc, .log-related {
+      position: static;
+    }
+    .log-toc {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+    .log-related {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img class="brand-icon" src="../assets/ST33114-GR33N_Icon.svg" alt="" aria-hidden="true">
+      <div class="brand">ST3114-GR33N <span>//</span></div>
+    </div>
+    <nav class="topmeta" aria-label="Main links">
+      <a href="../index.html">INDEX</a>
+      <a href="./log-000.html">LOG</a>
+    </nav>
+  </header>
+
+  <main class="log-article">
+    <aside class="log-toc" aria-label="Content navigation">
+      <div class="log-toc-label">Contents</div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a class="toc-group" href="#what-belongs-where">What belongs where</a>
+        <a class="toc-group" href="#base-packages">1. Base packages</a>
+        <a class="toc-group" href="#install-neovim">2. Install Neovim</a>
+        <a class="toc-group" href="#install-lazygit">3. Install LazyGit</a>
+        <a class="toc-group" href="#install-lazyvim">4. Install LazyVim</a>
+        <a class="toc-group" href="#install-node">5. Node.js / npm</a>
+        <a class="toc-group" href="#agents">6. Install the agents</a>
+        <a class="toc-sub" href="#codex-acp">Codex ACP adapter</a>
+        <a class="toc-sub" href="#opencode">OpenCode</a>
+        <a class="toc-group" href="#codecompanion">7. CodeCompanion config</a>
+        <a class="toc-group" href="#portability">8. Portable config</a>
+        <a class="toc-group" href="#verification">9. Verification</a>
+        <a class="toc-group" href="#troubleshooting">10. Troubleshooting</a>
+        <a class="toc-group" href="#references">References</a>
+      </nav>
+    </aside>
+
+    <article class="log-content">
+      <div class="eyebrow">LOG // CFG-001</div>
+      <h1>Portable Neovim, LazyVim, Codex &amp; OpenCode Setup</h1>
+      <div class="log-meta">
+        <span>CFG-001</span>
+        <span>LOG // CFG / CONFIGURATIONS</span>
+        <span>CONFIGURATION RECORD</span>
+        <span class="status-published">PUBLISHED</span>
+      </div>
+
+      <section id="overview" aria-label="Overview">
+        <p>A repeatable setup for a Zorin OS laptop and Linux tablet. Run the <strong>machine-specific</strong> steps once on each device. Keep the <strong>shared configuration</strong> in a Git repository so the editor setup stays consistent.</p>
+        <blockquote>
+          <p><strong>Version target (checked 1 December 2026):</strong> install Neovim <strong>0.12.7 or newer</strong>. LazyVim currently requires Neovim 0.11.2+, but current CodeCompanion.nvim requires Neovim 0.12+. Ubuntu/Zorin's apt package can lag behind upstream, so this guide installs the official Neovim release archive directly. Verify the latest stable version on <a href="https://neovim.io/doc/install/" target="_blank" rel="noopener noreferrer">Neovim's install page</a> before repeating this later.</p>
+        </blockquote>
+      </section>
+
+      <section id="what-belongs-where" aria-label="What belongs where">
+        <h2>What belongs where</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Install/configure on each machine</th>
+              <th>Share through your dotfiles repository</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Neovim binary, Git, curl, compiler and CLI tools</td>
+              <td><code>~/.config/nvim/</code> (LazyVim plus CodeCompanion config)</td>
+            </tr>
+            <tr>
+              <td>LazyGit, Node.js/npm, Codex ACP, OpenCode</td>
+              <td>Optional shared editor preferences and keymaps</td>
+            </tr>
+            <tr>
+              <td>Sign-ins and API credentials</td>
+              <td><strong>Do not</strong> commit tokens, <code>~/.codex/auth.json</code>, or machine-specific caches</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>A synchronized Neovim config does not synchronize installed programs, credentials, plugin downloads, or project files. Install those separately on the laptop and tablet. Avoid syncing <code>~/.local/share/nvim</code>, <code>~/.cache/nvim</code>, or <code>~/.local/state/nvim</code> between different CPU architectures.</p>
+      </section>
+
+      <section id="base-packages" aria-label="Machine setup: base packages">
+        <h2>1. Machine setup: base packages</h2>
+        <p>On each Zorin/Ubuntu-based device:</p>
+        <pre><code>sudo apt update
+sudo apt install -y git curl ca-certificates build-essential unzip xz-utils ripgrep fd-find fzf</code></pre>
+        <p>Zorin/Ubuntu names the <code>fd</code> package <code>fd-find</code>, and the binary may be called <code>fdfind</code>. Check it with <code>command -v fdfind || command -v fd</code>. If your terminal says <code>fd</code> is missing but <code>fdfind</code> exists, add a user-local compatibility link:</p>
+        <pre><code>mkdir -p "$HOME/.local/bin"
+ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"</code></pre>
+        <p>Ensure <code>~/.local/bin</code> is on <code>PATH</code> (usually already true on recent Ubuntu/Zorin). Start a new terminal after changing shell startup files.</p>
+        <p>LazyVim also benefits from a <a href="https://www.nerdfonts.com/" target="_blank" rel="noopener noreferrer">Nerd Font v3+</a> and a terminal with true-color and undercurl support. These are display recommendations, not hard requirements. A C compiler and <code>tree-sitter</code> CLI are used by current Treesitter parser installation; LazyVim may install the CLI through Mason if missing, but installing it through your preferred package manager or <a href="https://github.com/tree-sitter/tree-sitter/blob/master/cli/README.md" target="_blank" rel="noopener noreferrer">Tree-sitter's official instructions</a> can avoid first-run delays.</p>
+      </section>
+
+      <section id="install-neovim" aria-label="Install official Neovim">
+        <h2>2. Install official Neovim (not the old apt build)</h2>
+        <p>First check architecture:</p>
+        <pre><code>uname -m</code></pre>
+        <p>Neovim publishes separate Linux archives for <code>x86_64</code> and <code>arm64</code>. The following uses the official <strong>latest stable release</strong> archive, sets the architecture from the machine, and installs it under <code>/opt</code>:</p>
+        <pre><code>case "$(uname -m)" in
+  x86_64) NVIM_ARCH=x86_64 ;;
+  aarch64|arm64) NVIM_ARCH=arm64 ;;
+  *) echo "Unsupported architecture: $(uname -m)" &gt;&amp;2; exit 1 ;;
+esac
+
+curl -LO "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${NVIM_ARCH}.tar.gz"
+sudo rm -rf "/opt/nvim-linux-${NVIM_ARCH}"
+sudo tar -C /opt -xzf "nvim-linux-${NVIM_ARCH}.tar.gz"</code></pre>
+        <p>Add the matching binary directory to <code>PATH</code> (use <code>~/.zshrc</code> or <code>~/.bashrc</code> for your shell):</p>
+        <pre><code>printf '\nexport PATH="/opt/nvim-linux-%s/bin:$PATH"\n' "$NVIM_ARCH" &gt;&gt; "$HOME/.zshrc"</code></pre>
+        <p>If using Bash, change <code>.zshrc</code> above to <code>.bashrc</code>. Open a new terminal, then verify:</p>
+        <pre><code>nvim --version | head -n 3
+command -v nvim</code></pre>
+        <p>Confirm the version is 0.12.7 or newer. If <code>nvim</code> still resolves to <code>/usr/bin/nvim</code>, correct <code>PATH</code> ordering or remove the old distro package only if you no longer need it. The official archive installation does not require removing apt's package.</p>
+        <p>For a stricter repeatable install, replace <code>latest</code> in the URL with a specific release tag after checking the <a href="https://github.com/neovim/neovim/releases" target="_blank" rel="noopener noreferrer">official releases</a>. Using <code>latest</code> intentionally installs the newest stable build on each machine, so two machines installed at different times can have different patch versions.</p>
+      </section>
+
+      <section id="install-lazygit" aria-label="Install LazyGit">
+        <h2>3. Install LazyGit (per machine)</h2>
+        <p>This is the official GitHub release download approach you supplied. Run it on each machine. It detects the current release and maps ARM's <code>aarch64</code> name to GitHub's <code>arm64</code> asset name:</p>
+        <pre><code>LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": *"v\K[^"]*')
+LAZYGIT_ARCH=$(uname -m | sed -e 's/aarch64/arm64/')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_${LAZYGIT_ARCH}.tar.gz"
+tar xf lazygit.tar.gz lazygit
+sudo install lazygit -D -t /usr/local/bin/
+rm -f lazygit lazygit.tar.gz</code></pre>
+        <p>Check <code>lazygit --version</code>. The last installation command uses <code>sudo</code> to put it in <code>/usr/local/bin</code>, as in the supplied instructions. If the laptop/tablet is ARM 32-bit or another unsupported architecture, check the <a href="https://github.com/jesseduffield/lazygit/releases" target="_blank" rel="noopener noreferrer">LazyGit releases page</a> for an asset that matches; this command assumes x86_64 or aarch64/arm64 Linux.</p>
+      </section>
+
+      <section id="install-lazyvim" aria-label="Install LazyVim">
+        <h2>4. Install LazyVim</h2>
+        <p>If you already have Neovim configuration, back it up rather than overwriting it. The commands below use the official starter path and preserve backups:</p>
+        <pre><code>[ ! -d "$HOME/.config/nvim" ] || mv "$HOME/.config/nvim" "$HOME/.config/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+[ ! -d "$HOME/.local/share/nvim" ] || mv "$HOME/.local/share/nvim" "$HOME/.local/share/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+[ ! -d "$HOME/.local/state/nvim" ] || mv "$HOME/.local/state/nvim" "$HOME/.local/state/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+[ ! -d "$HOME/.cache/nvim" ] || mv "$HOME/.cache/nvim" "$HOME/.cache/nvim.backup.$(date +%Y%m%d-%H%M%S)"
+
+git clone https://github.com/LazyVim/starter "$HOME/.config/nvim"
+rm -rf "$HOME/.config/nvim/.git"
+nvim</code></pre>
+        <p>Wait for the first plugin installation to finish, then run <code>:LazyHealth</code> inside Neovim. The LazyVim starter is the base configuration; later you will put the CodeCompanion plugin spec in <code>~/.config/nvim/lua/plugins/</code>.</p>
+      </section>
+
+      <section id="install-node" aria-label="Install Node.js and npm">
+        <h2>5. Install Node.js/npm (per machine, for Codex ACP)</h2>
+        <p>The official <code>codex-acp</code> distribution is an npm package. Install a supported Node.js LTS release and npm on each machine using the <a href="https://nodejs.org/en/download/package-manager/" target="_blank" rel="noopener noreferrer">official Node.js download instructions</a>. On Ubuntu-based distributions, distro <code>nodejs</code> packages may be old, so use the official Node.js instructions or a version manager rather than assuming <code>apt install nodejs npm</code> is recent enough.</p>
+        <p>Verify:</p>
+        <pre><code>node --version
+npm --version</code></pre>
+        <p>If you use npm global packages without root, configure an npm user prefix as described in <a href="https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally/" target="_blank" rel="noopener noreferrer">npm's official EACCES guidance</a>. Ensure that prefix's <code>bin</code> directory is on <code>PATH</code> before proceeding.</p>
+      </section>
+
+      <section id="agents" aria-label="Install the agents">
+        <h2>6. Install the agents (per machine)</h2>
+
+        <h3 id="codex-acp">OpenAI Codex ACP adapter</h3>
+        <p>Install the ACP server package from the Agent Client Protocol project:</p>
+        <pre><code>npm install --global @agentclientprotocol/codex-acp</code></pre>
+        <p>Verify it is discoverable by Neovim:</p>
+        <pre><code>command -v codex-acp
+codex-acp --help</code></pre>
+        <p>The adapter starts Codex through ACP; it is not the same as launching the normal <code>codex</code> terminal UI. Follow the adapter's prompt to authenticate, or use an existing Codex sign-in if supported. See the <a href="https://github.com/agentclientprotocol/codex-acp" target="_blank" rel="noopener noreferrer">codex-acp repository README</a> for current authentication requirements and options. Keep credentials local and private.</p>
+
+        <h3 id="opencode">OpenCode</h3>
+        <p>Use OpenCode's official installer, separately on each device:</p>
+        <pre><code>curl -fsSL https://opencode.ai/install | bash</code></pre>
+        <p>Open a new terminal and verify:</p>
+        <pre><code>opencode --version
+command -v opencode</code></pre>
+        <p>Launch <code>opencode</code> once and configure a provider using <code>/connect</code> in its TUI. OpenCode has its own config and credentials under <code>~/.config/opencode/</code>; treat those as machine-local unless you intentionally manage a safe shared config. See <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer">OpenCode's installation and provider docs</a>.</p>
+        <p>For CodeCompanion, the ACP command is <code>opencode acp</code>; you do not need a separate OpenCode ACP bridge. Confirm the command works with <code>opencode acp</code> (it waits for the ACP client, so stop it with Ctrl-C if testing interactively).</p>
+      </section>
+
+      <section id="codecompanion" aria-label="Shared configuration: add CodeCompanion to LazyVim">
+        <h2>7. Shared configuration: add CodeCompanion to LazyVim</h2>
+        <p>Create <code>~/.config/nvim/lua/plugins/codecompanion.lua</code> with this plugin specification:</p>
+        <div class="code-label">~/.config/nvim/lua/plugins/codecompanion.lua</div>
+        <pre><code>return {
+  {
+    "olimorris/codecompanion.nvim",
+    version = "v20.4.0",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    opts = {
+      interactions = {
+        chat = {
+          adapter = "codex", -- switch to "opencode" when desired
+        },
+      },
+      adapters = {
+        acp = {
+          codex = function()
+            return require("codecompanion.adapters").extend("codex", {
+              defaults = {
+                auth_method = "chat-gpt",
+              },
+            })
+          end,
+        },
+      },
+    },
+  },
+}</code></pre>
+        <p>This pins CodeCompanion to v20.4.0 and sets the Codex ACP adapter's <code>auth_method</code> to <code>chat-gpt</code>, so Codex uses ChatGPT account authentication. The built-in ACP adapters launch <code>codex-acp</code> and <code>opencode acp</code>; both executables must be on Neovim's <code>PATH</code>. If changing the version pin, consult the <a href="https://codecompanion.olimorris.dev/configuration/adapters-acp" target="_blank" rel="noopener noreferrer">installation and ACP adapter docs</a> and review the release notes, since newer releases may change requirements or configuration.</p>
+        <p>Restart Neovim and let Lazy install the plugin. Run <code>:checkhealth codecompanion</code>. To choose the other agent, change <code>adapter</code> to <code>"opencode"</code> and restart, or use CodeCompanion's adapter selection UI/commands documented in its <a href="https://codecompanion.olimorris.dev/getting-started" target="_blank" rel="noopener noreferrer">getting started guide</a>.</p>
+        <p>The example explicitly selects <code>chat-gpt</code> for ChatGPT sign-in. To use <code>OPENAI_API_KEY</code> instead, change <code>auth_method</code> to <code>api-key</code>; do not put a real API key in this tracked file. Check the live <a href="https://codecompanion.olimorris.dev/configuration/adapters-acp#setup-codex" target="_blank" rel="noopener noreferrer">Codex ACP adapter instructions</a> if auth options change with a later adapter version.</p>
+      </section>
+
+      <section id="portability" aria-label="Make configuration portable between laptop and tablet">
+        <h2>8. Make configuration portable between laptop and tablet</h2>
+        <p>Choose one of these approaches:</p>
+        <ol>
+          <li><strong>Private Git repository (recommended):</strong> commit only <code>~/.config/nvim</code> and sync it to each device. Keep secrets and machine caches out.</li>
+          <li><strong>Dotfile manager:</strong> use GNU Stow or a similar tool to link a tracked Neovim config into <code>~/.config/nvim</code>.</li>
+        </ol>
+        <p>After the initial LazyVim install on the second device, replace its config directory with a clone of your own dotfiles repository (back up any existing one first). Then run <code>nvim</code> and let plugins install locally. Repeat the per-device tool and agent install sections above.</p>
+        <p>Do not commit credentials. Codex authentication is stored in the local Codex account/config area; OpenCode stores provider credentials separately. Prefer each agent's built-in browser/account sign-in where available. If using API keys, use a local secret manager or shell environment configured outside the shared repository. Never paste a key into this guide or a Lua config committed to Git.</p>
+      </section>
+
+      <section id="verification" aria-label="Verification checklist">
+        <h2>9. Verification checklist</h2>
+        <p>On <strong>each</strong> machine, check the programs are visible in the same terminal session that launches Neovim:</p>
+        <pre><code>nvim --version | head -n 1
+lazygit --version
+rg --version | head -n 1
+fd --version
+node --version
+npm --version
+codex-acp --help
+opencode --version</code></pre>
+        <p>Then:</p>
+        <ol>
+          <li>Run <code>nvim</code> and <code>:LazyHealth</code>.</li>
+          <li>Run <code>:checkhealth codecompanion</code>.</li>
+          <li>Open a project directory <strong>and a file</strong> (for example <code>nvim .</code> then select a file, or <code>nvim path/to/file</code>). Starting in an empty directory can leave project-aware tools without useful context.</li>
+          <li>Start a CodeCompanion chat with the Codex adapter. Confirm it authenticates and responds.</li>
+          <li>Change the configured adapter to <code>opencode</code>, restart, and confirm OpenCode responds after <code>/connect</code> has configured a provider.</li>
+          <li>Open LazyGit from a Git repository using your configured LazyVim key binding (default LazyVim Git UI keymaps may change; <code>:LazyGit</code> is available when the plugin integration is loaded).</li>
+        </ol>
+      </section>
+
+      <section id="troubleshooting" aria-label="Troubleshooting">
+        <h2>10. Troubleshooting</h2>
+        <ul>
+          <li><strong><code>nvim --version</code> is still 0.9.x:</strong> run <code>command -v nvim</code>; put <code>/opt/nvim-linux-ARCH/bin</code> before <code>/usr/bin</code> in your shell <code>PATH</code>, start a fresh terminal, then check again.</li>
+          <li><strong>A device downloads the wrong Neovim archive:</strong> <code>uname -m</code> should be <code>x86_64</code> or <code>aarch64</code>/<code>arm64</code>. Use the matching official asset.</li>
+          <li><strong><code>fd</code> missing although <code>fd-find</code> is installed:</strong> on Ubuntu/Zorin, create the <code>fd</code> symlink shown above and ensure <code>~/.local/bin</code> is on <code>PATH</code>.</li>
+          <li><strong><code>codex-acp</code> or <code>opencode</code> not found from Neovim:</strong> the app may have been launched from a desktop icon with a different <code>PATH</code>. Launch Neovim from a terminal to compare; update the desktop environment's path or use a full command path in a custom adapter.</li>
+          <li><strong>Codex ACP authentication fails:</strong> verify <code>codex-acp --help</code>, use the latest CodeCompanion ACP docs for the supported auth method (<code>chat-gpt</code> spelling may matter), and authenticate each device independently. Never copy the laptop's auth file to the tablet.</li>
+          <li><strong>OpenCode starts but has no model:</strong> run <code>opencode</code>, use <code>/connect</code>, and complete provider setup. OpenCode and Codex have separate authentication.</li>
+          <li><strong>Plugin doesn't appear:</strong> confirm the spec is at <code>~/.config/nvim/lua/plugins/codecompanion.lua</code>, run <code>:Lazy</code>, sync/update, restart, and check <code>:messages</code>.</li>
+          <li><strong>Treesitter parser compilation fails:</strong> confirm <code>build-essential</code> is installed and consult <code>:checkhealth nvim-treesitter</code>; install the required <code>tree-sitter</code> CLI if the health output requests it.</li>
+          <li><strong>CodeCompanion reports an unsupported Neovim:</strong> upgrade Neovim first. Current CodeCompanion requires 0.12 or later.</li>
+          <li><strong>Agent works in terminal but not in CodeCompanion:</strong> verify the binary is on the launch environment's <code>PATH</code>, then inspect <code>:checkhealth codecompanion</code> and CodeCompanion's ACP logs/debug output.</li>
+        </ul>
+      </section>
+
+      <section id="references" aria-label="Official references">
+        <h2>Official references</h2>
+        <ul>
+          <li><a href="https://neovim.io/doc/install/" target="_blank" rel="noopener noreferrer">Neovim installation</a></li>
+          <li><a href="https://github.com/neovim/neovim/releases" target="_blank" rel="noopener noreferrer">Neovim stable releases</a></li>
+          <li><a href="https://www.lazyvim.org/" target="_blank" rel="noopener noreferrer">LazyVim requirements</a></li>
+          <li><a href="https://www.lazyvim.org/installation" target="_blank" rel="noopener noreferrer">LazyVim installation</a></li>
+          <li><a href="https://codecompanion.olimorris.dev/installation" target="_blank" rel="noopener noreferrer">CodeCompanion installation</a></li>
+          <li><a href="https://codecompanion.olimorris.dev/configuration/adapters-acp" target="_blank" rel="noopener noreferrer">CodeCompanion ACP adapters</a></li>
+          <li><a href="https://github.com/agentclientprotocol/codex-acp" target="_blank" rel="noopener noreferrer">Codex ACP source and README</a></li>
+          <li><a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer">OpenCode installation and docs</a></li>
+          <li><a href="https://opencode.ai/docs/cli/acp/" target="_blank" rel="noopener noreferrer">OpenCode ACP protocol</a></li>
+          <li><a href="https://github.com/jesseduffield/lazygit/releases" target="_blank" rel="noopener noreferrer">LazyGit releases</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <aside class="log-related" aria-label="Related log records">
+      <div class="log-toc-label">Log Records</div>
+      <nav>
+        <div class="related-group">REF // References</div>
+        <a class="related-item" href="./ref-001.html">Git: Remotes &amp; Branches</a>
+        <a class="related-item" href="./ref-002.html">Virt-Manager: Install &amp; Network</a>
+        <div class="related-group">CFG // Configurations</div>
+        <a class="related-item current" href="./cfg-001.html" aria-current="page">Neovim: Portable Setup</a>
+        <span class="related-item tbd">Linux: Shell Environment<span class="tag">PLANNED</span></span>
+        <div class="related-group">DSP // Dispatches</div>
+        <span class="related-item tbd">AI: Beyond the Hype<span class="tag">PLANNED</span></span>
+      </nav>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span><span class="accent">ST3114-GR33N</span> // WEB</span>
+    <span>PROJECT ID: <a href="https://github.com/st311a-gr33n/WEB-000_Index">WEB-000</a></span>
+    <a href="https://github.com/st311a-gr33n" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    <span>INDEX STATUS: <span class="progress-accent">IN PROGRESS</span></span>
+    <span></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".log-content pre").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "COPY";
+    btn.setAttribute("aria-label", "Copy code snippet");
+    btn.addEventListener("click", function () {
+      var code = pre.querySelector("code");
+      var text = code ? code.textContent : pre.textContent;
+      var ok = function () {
+        btn.textContent = "COPIED";
+        btn.classList.add("copied");
+        window.setTimeout(function () {
+          btn.textContent = "COPY";
+          btn.classList.remove("copied");
+        }, reduceMotion ? 4000 : 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallbackCopy(text, ok); });
+      } else {
+        fallbackCopy(text, ok);
+      }
+    });
+    pre.appendChild(btn);
+  });
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

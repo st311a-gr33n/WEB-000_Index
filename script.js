@@ -179,7 +179,35 @@ const records = {
     image: null,
     action: { label: "GIT REMOTES & BRANCHES", href: "./log/ref-001.html" }
   },
+  "REF-002": {
+    title: "Virt-Manager: Install & Network",
+    category: "LOG // REF / REFERENCES",
+    type: "REFERENCE RECORD",
+    status: "PUBLISHED",
+    description: "A practical reference for bringing up libvirt and Virt-Manager on Arch: packages, group and socket permissions, and the commands that check, start, and persist the default network.",
+    extended: [
+      "A compact reference for getting a virtualization host into a working state. It covers the install: refreshing the package database, pulling in libvirt, dnsmasq, QEMU, and Virt-Manager, granting the user the libvirt group, and opening the daemon sockets to that group.",
+      "It then covers the network side: listing the libvirt networks, starting the default NAT network when it is inactive, and registering it for autostart so guests keep their networking across reboots."
+    ],
+    skull: "./assets/skulls/skull_prototype.svg",
+    image: null,
+    action: { label: "VIRT-MANAGER INSTALL & NETWORK", href: "./log/ref-002.html" }
+  },
   "CFG-001": {
+    title: "Portable Neovim, LazyVim, Codex & OpenCode Setup",
+    category: "LOG // CFG / CONFIGURATIONS",
+    type: "CONFIGURATION RECORD",
+    status: "PUBLISHED",
+    description: "A repeatable editor setup for a Zorin OS laptop and Linux tablet: machine-specific installs, a shared LazyVim + CodeCompanion configuration, and a verification checklist.",
+    extended: [
+      "A setup that separates what belongs on each machine from what is shared. Base packages, the official Neovim archive, LazyGit, LazyVim, Node.js, and the agent adapters are installed per device; the Neovim configuration itself lives in a dotfiles repository so the laptop and tablet stay in step.",
+      "The record also covers wiring CodeCompanion to the Codex ACP and OpenCode adapters, keeping credentials out of the tracked config, a per-machine verification checklist, and troubleshooting notes for the failures that show up most often."
+    ],
+    skull: "./assets/skulls/skull_prototype.svg",
+    image: null,
+    action: { label: "NEOVIM PORTABLE SETUP", href: "./log/cfg-001.html" }
+  },
+  "CFG-002": {
     title: "Linux: Shell Environment",
     category: "LOG // CFG / CONFIGURATIONS",
     type: "CONFIGURATION RECORD",
