@@ -31,15 +31,15 @@ const records = {
     title: "NixOS Homelab",
     category: "LABS / RESEARCH & EXPERIMENTATION",
     type: "LAB RECORD",
-    status: "PLANNED",
-    description: "A documented migration from Ubuntu Server to NixOS, exploring declarative system configuration, reproducible deployments, service management, and infraestructure maintenance.",
+    status: "IN PROGRESS",
+    description: "A documented migration from Ubuntu Server to NixOS, exploring declarative system configuration, reproducible deployments, service management, and infrastructure maintenance.",
     extended: [
       "Moving a home server from Ubuntu Server to NixOS is less about changing distributions and more about changing how the system is described. The project documents the migration as a declarative configuration: users, services, networking, storage, and the small operational decisions that usually live only in memory.",
       "The goal is a reproducible deployment that can be rebuilt, compared, and rolled back. Notes cover what worked, what had to be adapted, and where the declarative model changes day-to-day maintenance."
     ],
     skull: "./assets/skulls/skull_prototype.svg",
-    image: null,
-    action: null
+    image: {src: "./assets/projects/nixos.png", alt: "NixOS Homelab — declarative home-server configuration" },
+    action: { label: "NIXOS HOMELAB", href: "./projects/lab-001.html" }
   },
   "LAB-002": {
     title: "Model Experiments",
