@@ -279,6 +279,7 @@
         <a class="toc-group" href="#workloads">Hosted Workloads</a>
         <a class="toc-sub" href="#workspace">//WORKSPACE</a>
         <a class="toc-sub" href="#printmaker">PrintMaker</a>
+        <a class="toc-sub" href="#more-services">More services</a>
         <a class="toc-group" href="#notes">Notes &amp; Roadmap</a>
         <a class="toc-sub" href="#hardware-config">Missing hardware file</a>
         <a class="toc-sub" href="#hardware-values">Hardware-specific values</a>
@@ -302,7 +303,7 @@
           <img src="../assets/projects/nixos.png" alt="NixOS Homelab — declarative home-server configuration">
           <figcaption>LAB-001 // NixOS Homelab</figcaption>
         </figure>
-        <p>The repository is a traditional, channel-based configuration — no Flake, no Home Manager, no custom modules. It targets a machine named <code>nixos</code> running KDE Plasma 6 on X11, and currently hosts two personal workloads on a NixOS VM.</p>
+        <p>The repository is a traditional, channel-based configuration — no Flake, no Home Manager, no custom modules. It targets a machine named <code>nixos</code> running KDE Plasma 6 on X11. The first test deployment is now running; only //WORKSPACE is deployed so far, with another service and new experiments planned for later.</p>
       </section>
 
       <section id="configuration" aria-label="Declarative configuration">
@@ -341,17 +342,20 @@
         <p>X11 is enabled with SDDM and KDE Plasma 6; the keyboard is <code>latam</code> in X11 and <code>la-latin1</code> on the console. Networking runs through NetworkManager, printing through CUPS, and audio through PipeWire with ALSA, 32-bit ALSA, and PulseAudio compatibility (the PulseAudio service itself is disabled, RTKit enabled). OpenSSH and Tailscale provide remote access, with root login disabled and password authentication left enabled.</p>
 
         <h3 id="users-packages">Users &amp; packages</h3>
-        <p>Two normal users are declared — <code>st3114-gr33n</code> (in <code>networkmanager</code> and <code>wheel</code>, with Kate) and <code>cyber-puki</code> — both on Zsh with Oh My Zsh. The system package set covers the everyday toolchain: Vim, wget, Neovim, Git, Python 3, tmux, Node.js, pnpm, OpenSSH, Tailscale, btop, htop, lsd, and fastfetch. Unfree packages are allowed. Passwords are intentionally not stored in the repository.</p>
+        <p>Two normal users are declared — <code>st3114-gr33n</code> (in <code>networkmanager</code> and <code>wheel</code>, with Kate) and <code>cyber-puki</code> — both on Zsh with Oh My Zsh. The system package set covers the everyday toolchain: Vim, wget, Neovim, Git, Python 3, pipx, tmux, Node.js, pnpm, OpenSSH, Tailscale, btop, htop, lsd, and fastfetch. Unfree packages are allowed. Passwords are intentionally not stored in the repository. A <code>configuration-test.nix</code> variant for home-server testing adds logind lid-switch ignore settings and <code>consoleblank=300</code>.</p>
       </section>
 
       <section id="workloads" aria-label="Hosted workloads">
         <h2>Hosted Workloads</h2>
 
         <h3 id="workspace">//WORKSPACE</h3>
-        <p>The local-first personal software platform (OPS-006) runs on the NixOS VM. Its presence on the host is the reason the configuration is kept reproducible: the platform is state I want to be able to rebuild around, not hand-repair.</p>
+        <p>The local-first personal software platform (OPS-006) is currently the only workload running on the homelab's first test deployment. Its presence on the host is the reason the configuration is kept reproducible: the platform is state I want to be able to rebuild around, not hand-repair.</p>
 
         <h3 id="printmaker">PrintMaker</h3>
-        <p>A personal app for tracking prints, filament usage, and costs. It shares the host with //WORKSPACE and has no portfolio record of its own yet.</p>
+        <p>A personal app for tracking prints, filament usage, and costs. It has not been migrated yet; moving it onto the homelab is planned for later. It has no portfolio record of its own yet.</p>
+
+        <h3 id="more-services">More services</h3>
+        <p>Additional services are not deployed yet. Exploring which services to add is part of the homelab's next steps.</p>
       </section>
 
       <section id="notes" aria-label="Notes and roadmap">
@@ -364,7 +368,7 @@
         <p>Several values need review before the configuration is reused on another machine: <code>boot.loader.grub.device = "/dev/vda"</code>, SSH password authentication enabled, and root login disabled. There is no channel or flake pinning yet; <code>system.stateVersion</code> is <code>26.11</code>.</p>
 
         <h3 id="roadmap">Roadmap</h3>
-        <p>Candidates carried from the repository README: version-control or document <code>hardware-configuration.nix</code>, introduce a Flake for reproducible pinning, split the configuration into modules if multiple hosts appear, and harden the machine-specific settings.</p>
+        <p>Candidates carried from the repository README: version-control or document <code>hardware-configuration.nix</code>, introduce a Flake for reproducible pinning, split the configuration into modules if multiple hosts appear, and harden the machine-specific settings. Operational next steps: move the remaining service, PrintMaker, onto the homelab and explore adding more services.</p>
       </section>
     </article>
 
@@ -373,7 +377,7 @@
       <nav>
         <div class="related-group">LABS // Research &amp; Experimentation</div>
         <a class="related-item current" href="./lab-001.html" aria-current="page">NixOS Homelab</a>
-        <span class="related-item tbd">Model Experiments<span class="tag">PLANNED</span></span>
+        <a class="related-item" href="https://github.com/st311a-gr33n/vocaloid-link" target="_blank" rel="noopener noreferrer">VOCALOID-LINK<span class="tag">IN PROGRESS</span></a>
         <div class="related-group">Source Repository</div>
         <a class="related-item" href="https://github.com/st311a-gr33n/nixos-config" target="_blank" rel="noopener noreferrer">nixos-config</a>
       </nav>

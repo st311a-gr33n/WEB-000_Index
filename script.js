@@ -32,28 +32,28 @@ const records = {
     category: "LABS / RESEARCH & EXPERIMENTATION",
     type: "LAB RECORD",
     status: "IN PROGRESS",
-    description: "A documented migration from Ubuntu Server to NixOS, exploring declarative system configuration, reproducible deployments, service management, and infrastructure maintenance.",
+    description: "A documented migration from Ubuntu Server to NixOS, exploring declarative system configuration, reproducible deployments, service management, and infrastructure maintenance. The first test deployment is now running.",
     extended: [
       "Moving a home server from Ubuntu Server to NixOS is less about changing distributions and more about changing how the system is described. The project documents the migration as a declarative configuration: users, services, networking, storage, and the small operational decisions that usually live only in memory.",
-      "The goal is a reproducible deployment that can be rebuilt, compared, and rolled back. Notes cover what worked, what had to be adapted, and where the declarative model changes day-to-day maintenance."
+      "The first test deployment is live with //WORKSPACE as its only workload. The remaining service, PrintMaker, will be migrated later, and additional services are being explored. The goal is a reproducible deployment that can be rebuilt, compared, and rolled back."
     ],
     skull: "./assets/skulls/skull_prototype.svg",
     image: {src: "./assets/projects/nixos.png", alt: "NixOS Homelab — declarative home-server configuration" },
     action: { label: "NIXOS HOMELAB", href: "./projects/lab-001.html" }
   },
   "LAB-002": {
-    title: "Model Experiments",
+    title: "VOCALOID-LINK",
     category: "LABS / RESEARCH & EXPERIMENTATION",
     type: "LAB RECORD",
-    status: "PLANNED",
-    description: "Explorations of computational and AI-assisted methods, including hypotheses, test conditions, observed results, and limitations.",
+    status: "IN PROGRESS",
+    description: "An experimental wearable interface ecosystem built around two ESP32-C6 display accessories — Hatsune Miku // 01 and Megurine Luka // 03 — with custom LVGL interfaces, BLE communication, and an Android companion application.",
     extended: [
-      "Model experiments are treated as investigations rather than demonstrations. Each entry records the hypothesis, the test conditions, the prompt or configuration used, and the observed result, including cases where the output was inconclusive or wrong.",
-      "The record also tracks limitations and repeatability. The point is to preserve evidence and reasoning so later work can distinguish a useful result from a fortunate sample."
+      "The project develops two interactive electronic hair accessories on Waveshare ESP32-C6-LCD-1.47 boards, sharing one ESP-IDF firmware architecture while keeping character configurations independent. Each unit exposes a 172 × 320 ST7789 display, an integrated RGB LED, and physical BOOT button input.",
+      "Hardware foundation is complete: the ESP-IDF v5.3.2 environment builds reproducibly, and the official Waveshare example was verified on both boards — display, backlight, RGB LED, BLE scan, Wi-Fi init, and buttons. The roadmap continues through LVGL character interfaces, a versioned BLE protocol, a Kotlin / Jetpack Compose companion app, media display, and wearable power and enclosure integration."
     ],
     skull: "./assets/skulls/skull_prototype.svg",
     image: null,
-    action: null
+    action: { label: "VOCALOID-LINK", href: "https://github.com/st311a-gr33n/vocaloid-link" }
   },
   "OPS-001": {
     title: "Network Analyzer",
